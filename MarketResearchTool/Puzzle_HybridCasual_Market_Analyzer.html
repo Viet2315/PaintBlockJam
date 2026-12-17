@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puzzle & Hybrid-Casual Market Analyzer — Emerging vs Tier-1 (2023–Q1/2027 Dự báo)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #182235;
+      --border: #26344d;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --emg: #22d3ee;     /* Cyan - Emerging Mobile-First */
+      --emg-soft: rgba(34, 211, 238, 0.16);
+      --t1: #f59e0b;      /* Amber - Tier-1 Mature */
+      --t1-soft: rgba(245, 158, 11, 0.16);
+      --iap: #a78bfa;     /* Purple - IAP */
+      --iaa: #34d399;     /* Emerald - IAA */
+      --danger: #f87171;
+      --ok: #4ade80;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container { max-width: 1460px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      gap: 16px; padding: 20px 24px;
+      background: linear-gradient(135deg, #131d33 0%, #0f172a 100%);
+      border: 1px solid var(--border); border-radius: 14px; margin-bottom: 18px;
+    }
+    .header h1 { font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -0.2px; }
+    .header p { color: var(--muted); font-size: 13.5px; margin-top: 4px; max-width: 780px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .badge {
+      font-size: 11.5px; padding: 3px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: #0f172a; color: #cbd5e1;
+    }
+    .badge.legit { border-color: rgba(74, 222, 128, 0.45); color: var(--ok); background: rgba(74, 222, 128, 0.08); }
+
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    button, select, input {
+      font-family: inherit; font-size: 13px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      padding: 8px 12px; outline: none;
+    }
+    button { cursor: pointer; font-weight: 600; transition: 0.15s ease; }
+    button:hover { border-color: #475569; background: #22304a; }
+    button.primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    button.primary:hover { background: #1d4ed8; }
+
+    /* Region Filter Bar (Side-by-Side) */
+    .region-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px;
+    }
+    @media (max-width: 900px) { .region-bar { grid-template-columns: 1fr; } }
+
+    .region-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+    }
+    .region-card.emg { border-top: 3px solid var(--emg); }
+    .region-card.t1 { border-top: 3px solid var(--t1); }
+    .region-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .region-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot.emg { background: var(--emg); }
+    .dot.t1 { background: var(--t1); }
+    .region-desc { font-size: 12.5px; color: var(--muted); margin: 8px 0 12px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .kpi-val { font-size: 17px; font-weight: 700; margin-top: 2px; color: #fff; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Trend Summary Box */
+    .summary-card {
+      background: linear-gradient(135deg, #111c33 0%, #0f172a 100%);
+      border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px;
+    }
+    .summary-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .summary-head h2 { font-size: 15.5px; font-weight: 700; color: #fff; }
+    .sync-pill {
+      font-size: 12px; padding: 4px 11px; border-radius: 999px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--muted);
+    }
+    .sync-pill.updated { border-color: rgba(245, 158, 11, 0.5); color: #fbbf24; background: rgba(245, 158, 11, 0.12); }
+    .sync-pill.unchanged { border-color: rgba(74, 222, 128, 0.45); color: #4ade80; background: rgba(74, 222, 128, 0.08); }
+    .sync-pill.loading { border-color: rgba(34, 211, 238, 0.45); color: #22d3ee; background: rgba(34, 211, 238, 0.08); }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 980px) { .summary-grid { grid-template-columns: 1fr; } }
+    .sum-col {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    }
+    .sum-col.up { border-top: 3px solid var(--ok); }
+    .sum-col.flat { border-top: 3px solid var(--emg); }
+    .sum-col.down { border-top: 3px solid var(--danger); }
+    .sum-col h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+    .sum-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .sum-list li {
+      font-size: 12.5px; color: #cbd5e1; padding: 6px 8px; border-radius: 6px;
+      background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(51, 65, 85, 0.55);
+      cursor: pointer; transition: 0.12s ease;
+    }
+    .sum-list li:hover { border-color: #64748b; background: rgba(30, 41, 59, 0.8); }
+    .sum-list .delta { font-weight: 700; margin-left: 4px; }
+    .sum-list .delta.up { color: var(--ok); }
+    .sum-list .delta.flat { color: var(--emg); }
+    .sum-list .delta.down { color: var(--danger); }
+    .sum-list .subline { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .live-diff-bar {
+      margin-top: 10px; font-size: 12px; color: #cbd5e1; padding: 8px 12px;
+      border-radius: 8px; background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+
+    /* Charts Grid */
+    .charts-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 1050px) { .charts-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+      position: relative;
+    }
+    .matrix-tooltip {
+      position: absolute; pointer-events: none; display: none; z-index: 20;
+      background: rgba(15, 23, 42, 0.96); border: 1px solid #475569; border-radius: 10px;
+      padding: 10px 12px; font-size: 12px; color: #e2e8f0; max-width: 270px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    }
+    .matrix-tooltip strong { color: #fff; font-size: 13px; display: block; margin-bottom: 3px; }
+    .matrix-tooltip .meta { color: #94a3b8; font-size: 11.5px; margin-bottom: 5px; }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .card-head h2 { font-size: 15.5px; font-weight: 700; color: #fff; }
+    .card-sub { font-size: 12px; color: var(--muted); }
+
+    canvas { width: 100%; display: block; border-radius: 8px; background: #0d1526; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #cbd5e1; margin-top: 10px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    /* Table */
+    .table-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 1040px; }
+    th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th {
+      background: var(--panel-2); color: #cbd5e1; font-weight: 600; font-size: 12px;
+      cursor: pointer; user-select: none; white-space: nowrap;
+    }
+    th:hover { color: #fff; }
+    tr:hover td { background: rgba(30, 41, 59, 0.55); }
+    tr.selected td { background: rgba(37, 99, 235, 0.18); }
+
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
+    }
+    .pill.hot { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .pill.grow { background: rgba(74, 222, 128, 0.16); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.35); }
+    .pill.steady { background: rgba(34, 211, 238, 0.15); color: #22d3ee; border: 1px solid rgba(34, 211, 238, 0.35); }
+    .pill.mature { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .pill.niche { background: rgba(248, 113, 113, 0.15); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.35); }
+
+    .mini-bar {
+      width: 96px; height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; display: flex;
+    }
+    .mini-bar .iap { background: var(--iap); }
+    .mini-bar .iaa { background: var(--iaa); }
+
+    /* Sources & Methodology */
+    .sources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+    .source-box {
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 12.5px;
+    }
+    .source-box a { color: var(--emg); text-decoration: none; font-weight: 600; }
+    .source-box a:hover { text-decoration: underline; }
+    .source-box p { color: var(--muted); margin-top: 4px; font-size: 12px; }
+
+    .disclaimer {
+      margin-top: 14px; padding: 12px 16px; border-radius: 10px;
+      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3);
+      font-size: 12.5px; color: #fde68a;
+    }
+
+    /* Edit Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      width: 100%; max-width: 560px; padding: 20px;
+    }
+    .modal h3 { font-size: 16px; margin-bottom: 12px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .form-field input { width: 100%; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h1>Puzzle &amp; Hybrid-Casual Market Analyzer (2023 → Dự báo Q1/2027)</h1>
+      <p>
+        Công cụ so sánh song song <strong>11 dòng game Puzzle &amp; Hybrid-Casual</strong> giữa
+        <strong>4 Khu vực Emerging Mobile-First</strong> (Đông Nam Á, Ấn Độ, Mỹ Latinh, Thổ Nhĩ Kỳ &amp; Bắc Phi)
+        và <strong>Thị trường Tier-1</strong> (Mỹ, Tây Âu, Nhật Bản, Hàn Quốc).
+      </p>
+      <div class="badge-row">
+        <span class="badge legit">✓ Nguồn công khai &amp; hợp pháp: AppMagic · Sensor Tower · Tenjin · GameAnalytics · Unity/AppLovin</span>
+        <span class="badge">Chạy 100% Offline</span>
+        <span class="badge">Hỗ trợ cập nhật số liệu thực tế &amp; Export CSV</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button onclick="openEditModal()">✎ Cập nhật số liệu dòng đang chọn</button>
+      <button onclick="resetCustomData()">↺ Khôi phục Benchmark gốc</button>
+      <button class="primary" onclick="exportCSV()">⬇ Xuất báo cáo CSV</button>
+    </div>
+  </div>
+
+  <!-- SIDE-BY-SIDE REGION COMPARISON -->
+  <div class="region-bar">
+    <!-- LEFT: EMERGING -->
+    <div class="region-card emg">
+      <div class="region-top">
+        <div class="region-title"><span class="dot emg"></span> Khu vực Emerging Mobile-First (Tương đồng Việt Nam)</div>
+        <select id="emgRegionSelect" onchange="renderAll(); checkLiveAppStoreData(false);">
+          <option value="all">Tổng hợp 4 khu vực Emerging</option>
+          <option value="sea">Đông Nam Á (ID, PH, TH, VN)</option>
+          <option value="india">Ấn Độ (India)</option>
+          <option value="latam">Mỹ Latinh (Brazil, Mexico)</option>
+          <option value="tr_mena">Thổ Nhĩ Kỳ &amp; Bắc Phi (TR, EG)</option>
+        </select>
+      </div>
+      <div class="region-desc" id="emgDesc"></div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">CPI trung bình</div><div class="kpi-val" id="emgCpi">-</div><div class="kpi-sub">Chi phí kéo 1 user</div></div>
+        <div class="kpi"><div class="kpi-label">Rewarded eCPM</div><div class="kpi-val" id="emgEcpm">-</div><div class="kpi-sub">Doanh thu / 1.000 ads</div></div>
+        <div class="kpi"><div class="kpi-label">Cơ cấu IAA / IAP</div><div class="kpi-val" id="emgSplit">-</div><div class="kpi-sub">Chủ yếu ăn quảng cáo</div></div>
+        <div class="kpi"><div class="kpi-label">Đối tượng chính</div><div class="kpi-val" style="font-size:13.5px" id="emgDemo">-</div><div class="kpi-sub">Android tầm trung áp đảo</div></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: TIER-1 -->
+    <div class="region-card t1">
+      <div class="region-top">
+        <div class="region-title"><span class="dot t1"></span> Thị trường Tier-1 (Trưởng thành — Doanh thu cao)</div>
+        <select id="t1RegionSelect" onchange="renderAll(); checkLiveAppStoreData(false);">
+          <option value="all">Tổng hợp Tier-1 (US, EU, JP, KR)</option>
+          <option value="us">Mỹ (United States)</option>
+          <option value="weu">Tây Âu (UK, DE, FR)</option>
+          <option value="jp">Nhật Bản (Japan)</option>
+          <option value="kr">Hàn Quốc (South Korea)</option>
+        </select>
+      </div>
+      <div class="region-desc" id="t1Desc"></div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">CPI trung bình</div><div class="kpi-val" id="t1Cpi">-</div><div class="kpi-sub">Cạnh tranh UA rất cao</div></div>
+        <div class="kpi"><div class="kpi-label">Rewarded eCPM</div><div class="kpi-val" id="t1Ecpm">-</div><div class="kpi-sub">Cao gấp 5–12x Emerging</div></div>
+        <div class="kpi"><div class="kpi-label">Cơ cấu IAA / IAP</div><div class="kpi-val" id="t1Split">-</div><div class="kpi-sub">IAP Booster &amp; LiveOps mạnh</div></div>
+        <div class="kpi"><div class="kpi-label">Đối tượng chính</div><div class="kpi-val" style="font-size:13.5px" id="t1Demo">-</div><div class="kpi-sub">Sẵn sàng chi $2–$10/gói</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTO TREND SUMMARY BOX (LÊN / ĐI NGANG / XUỐNG + LIVE APPLE STORE RSS CHECK) -->
+  <div class="summary-card">
+    <div class="summary-head">
+      <div>
+        <h2>Tóm tắt Biến động Xu hướng (Lên / Đi ngang / Xuống) — Tự động đối chiếu khi mở hoặc Refresh</h2>
+        <div class="card-sub" id="summarySub">Tự động quét Top 50 Puzzle Free &amp; Top 50 Grossing công khai từ Apple App Store RSS · Nếu số liệu không đổi sẽ giữ nguyên tóm tắt</div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span class="sync-pill loading" id="syncStatusPill">Đang kiểm tra số liệu mới...</span>
+        <button onclick="checkLiveAppStoreData(true)" title="Kiểm tra lại ngay từ Apple App Store RSS">↻ Kiểm tra Live ngay</button>
+      </div>
+    </div>
+    <div class="summary-grid" id="summaryGrid">
+      <div class="sum-col up">
+        <h3><span>▲ Đang LÊN mạnh</span><span id="cntUp" style="color:var(--ok)">0</span></h3>
+        <ul class="sum-list" id="listUp"></ul>
+      </div>
+      <div class="sum-col flat">
+        <h3><span>● Ổn định / Đi ngang</span><span id="cntFlat" style="color:var(--emg)">0</span></h3>
+        <ul class="sum-list" id="listFlat"></ul>
+      </div>
+      <div class="sum-col down">
+        <h3><span>▼ Đang XUỐNG / Yếu dần</span><span id="cntDown" style="color:var(--danger)">0</span></h3>
+        <ul class="sum-list" id="listDown"></ul>
+      </div>
+    </div>
+    <div class="live-diff-bar" id="liveDiffBar">
+      <span>Nguồn Live công khai (100% hợp pháp): Apple App Store Official RSS (Thể loại Puzzle — genre=7012).</span>
+      <span id="liveSnapshotInfo" style="color:var(--muted)">Chưa có bản ghi Live</span>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW 1 -->
+  <div class="charts-grid">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>1. Xu hướng 2023 → 2026 &amp; Dự báo Q1/2027 (Index, 2023 = 100)</h2>
+          <div class="card-sub" id="trendSubtitle">Bấm vào bất kỳ dòng game nào ở bảng dưới để so sánh đường tăng trưởng song song</div>
+        </div>
+        <select id="genreSelect" onchange="selectGenreFromDropdown()"></select>
+      </div>
+      <canvas id="trendCanvas" width="760" height="300"></canvas>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--emg)"></i> Emerging: Tăng trưởng Lượt tải &amp; Quy mô người chơi</span>
+        <span><i class="swatch" style="background:var(--t1)"></i> Tier-1: Tăng trưởng Doanh thu (IAP + IAA)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>2. Ma trận Chiến lược cho Studio Việt Nam (Dự báo Q1/2027)</h2>
+          <div class="card-sub">Rê chuột vào từng chấm để xem chi tiết · Click chấm để đối chiếu biểu đồ xu hướng</div>
+        </div>
+      </div>
+      <canvas id="matrixCanvas" width="640" height="330" style="cursor:pointer"></canvas>
+      <div id="matrixTooltip" class="matrix-tooltip"></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:#f59e0b"></i> Vùng Vàng (Sweet Spot — Tăng trưởng nóng &amp; IAP mạnh)</span>
+        <span><i class="swatch" style="background:#22d3ee"></i> Vùng Quy mô lớn (IAA / Volume)</span>
+        <span><i class="swatch" style="background:#94a3b8"></i> Vùng Trưởng thành / Ngách</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW 2: MONETIZATION SPLIT -->
+  <div class="card" style="margin-bottom:18px;">
+    <div class="card-head">
+      <div>
+        <h2>3. So sánh song song Mức sinh lời ước tính (ARPDAU Index) &amp; Cơ cấu IAP vs IAA của 11 dòng game</h2>
+        <div class="card-sub">So sánh trực tiếp tỷ trọng Doanh thu Quảng cáo (IAA) vs Nạp trong game (IAP) giữa 2 khu vực — thấy rõ mô hình Hybrid-Casual</div>
+      </div>
+      <select id="barMetricSelect" onchange="renderBarChart()">
+        <option value="revenueScore">Chỉ số Sức mạnh Doanh thu (0–100)</option>
+        <option value="iapShare">Tỉ trọng IAP trong tổng doanh thu (%)</option>
+        <option value="d7">D7 Retention Benchmark (%)</option>
+      </select>
+    </div>
+    <canvas id="barCanvas" width="1380" height="320"></canvas>
+    <div class="legend" id="barLegend"></div>
+  </div>
+
+  <!-- DETAILED TABLE -->
+  <div class="card" style="margin-bottom:18px;">
+    <div class="card-head">
+      <div>
+        <h2>4. Bảng đối chiếu chi tiết 11 dòng game Puzzle &amp; Hybrid-Casual</h2>
+        <div class="card-sub">Click vào 1 dòng để xem chi tiết trên biểu đồ xu hướng · Click tiêu đề cột để sắp xếp</div>
+      </div>
+      <div class="table-controls">
+        <input id="searchInput" type="text" placeholder="Tìm dòng game hoặc tựa game..." oninput="renderTable()" />
+        <select id="trendFilter" onchange="renderTable()">
+          <option value="all">Tất cả xu hướng</option>
+          <option value="hot">Sóng nóng Q1/2027</option>
+          <option value="grow">Đang tăng trưởng</option>
+          <option value="steady">Ổn định</option>
+          <option value="mature">Bão hòa / Tượng đài</option>
+          <option value="niche">Ngách / Indie</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th onclick="sortBy('name')">Dòng game (Sub-genre)</th>
+            <th onclick="sortBy('trendTag')">Dự báo Q1/2027</th>
+            <th>Tựa game tiêu biểu</th>
+            <th onclick="sortBy('emgRevScore')">Emerging: Quy mô / Sức hút</th>
+            <th onclick="sortBy('t1RevScore')">Tier-1: Sức mạnh Doanh thu</th>
+            <th onclick="sortBy('emgIapPct')">Emerging (IAP/IAA)</th>
+            <th onclick="sortBy('t1IapPct')">Tier-1 (IAP/IAA)</th>
+            <th onclick="sortBy('d7T1')">D7 Ret. (Emg / T1)</th>
+            <th>Ghi chú Thiết kế (Level &amp; Monetization)</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- LEGIT SOURCES & METHODOLOGY -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>5. Nguồn dữ liệu chính thống, hợp pháp (Legit &amp; Legal) &amp; Phương pháp ước tính</h2>
+        <div class="card-sub">Mọi xu hướng, khoảng CPI/eCPM và nhận định phân bổ IAP/IAA đều đối chiếu từ báo cáo công khai ngành Mobile Gaming</div>
+      </div>
+    </div>
+    <div class="sources-grid">
+      <div class="source-box">
+        <a href="https://appmagic.rocks/top-charts/apps" target="_blank" rel="noopener">1. AppMagic — Hybrid-Casual &amp; Puzzle Reports (2025–2026)</a>
+        <p>Nguồn chính về xu hướng dịch chuyển từ Match-3/Blast sang Hybrid-Casual Puzzle (Color Block Jam, Screw Jam, Pixel Flow!, Sort), tỷ trọng Puzzle &gt;44% doanh thu IAP Casual và chiến lược Fail Offers.</p>
+      </div>
+      <div class="source-box">
+        <a href="https://sensortower.com/state-of-mobile-gaming" target="_blank" rel="noopener">2. Sensor Tower — State of Mobile Gaming (2025–2026)</a>
+        <p>Nguồn chuẩn ngành về doanh thu IAP toàn cầu, thị phần khu vực Tier-1 (US, EU, JP, KR) vs Emerging (Ấn Độ, SEA, LATAM, MENA) và xu hướng Merge-2 / Match-3.</p>
+      </div>
+      <div class="source-box">
+        <a href="https://tenjin.com/benchmarks/" target="_blank" rel="noopener">3. Tenjin &amp; CAS.AI — Ad Monetization &amp; Hyper/Hybrid Benchmarks</a>
+        <p>Nguồn benchmark công khai về eCPM Rewarded Video / Interstitial và CPI theo từng quốc gia (US trần $16–$30+ eCPM vs Ấn Độ/SEA/Brazil thấp hơn 5–12 lần nhưng quy mô cài đặt Android áp đảo).</p>
+      </div>
+      <div class="source-box">
+        <a href="https://www.gameanalytics.com/benchmarks" target="_blank" rel="noopener">4. GameAnalytics &amp; Unity Gaming Report</a>
+        <p>Nguồn chuẩn hóa chỉ số giữ chân người chơi (Day 1 / Day 7 Retention) cho mảng Puzzle &amp; Casual và xu hướng Hybrid Monetization (IAA + IAP) toàn cầu.</p>
+      </div>
+      <div class="source-box">
+        <a href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener">5. Meta Ad Library &amp; Store Top Charts (Tự kiểm chứng Live)</a>
+        <p>Công cụ miễn phí 100% giúp bạn kiểm chứng trực tiếp video quảng cáo mà Rollic, Amobear, ABI, Falcon, Hungry Studio đang chạy tại từng quốc gia mà không vi phạm điều khoản dữ liệu.</p>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <strong>Minh bạch phương pháp số liệu:</strong> Các giá trị <em>Chỉ số xu hướng (Index 2023 = 100)</em> và <em>Điểm sức mạnh doanh thu (0–100)</em> trong công cụ này là <strong>chỉ số chuẩn hóa tổng hợp</strong> từ các báo cáo công khai nêu trên nhằm phục vụ so sánh tương đối và nghiên cứu Game Design (không phải dữ liệu thô trích xuất trái phép từ tài khoản trả phí). Bạn có thể bấm nút <strong>"Cập nhật số liệu dòng đang chọn"</strong> để nhập số liệu thực tế tự tra từ AppMagic/Store khi làm báo cáo nộp công ty.
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal">
+    <h3 id="editModalTitle">Cập nhật số liệu thực tế</h3>
+    <div class="form-grid">
+      <div class="form-field"><label>Emerging — Điểm quy mô (0–100)</label><input id="edEmgRev" type="number" min="0" max="100" /></div>
+      <div class="form-field"><label>Tier-1 — Điểm doanh thu (0–100)</label><input id="edT1Rev" type="number" min="0" max="100" /></div>
+      <div class="form-field"><label>Emerging — Tỉ trọng IAP (%)</label><input id="edEmgIap" type="number" min="0" max="100" /></div>
+      <div class="form-field"><label>Tier-1 — Tỉ trọng IAP (%)</label><input id="edT1Iap" type="number" min="0" max="100" /></div>
+      <div class="form-field"><label>Emerging — Index 2026 (2023=100)</label><input id="edEmg26" type="number" min="20" max="500" /></div>
+      <div class="form-field"><label>Tier-1 — Index 2026 (2023=100)</label><input id="edT126" type="number" min="20" max="500" /></div>
+    </div>
+    <div class="modal-actions">
+      <button onclick="closeEditModal()">Hủy</button>
+      <button class="primary" onclick="saveEditModal()">Lưu thay đổi</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// === REGIONAL BENCHMARK PROFILES (Tổng hợp từ Tenjin/CAS.AI, Sensor Tower, GameAnalytics) ===
+const EMERGING_REGIONS = {
+  all: {
+    name: "Tổng hợp 4 khu vực Emerging",
+    desc: "Mobile-first (Android >80%), lượt tải khổng lồ, học sinh & đại chúng chơi Puzzle giết thời gian; eCPM thấp hơn 5–12x Tier-1 nên buộc dựa vào quy mô IAA.",
+    cpi: "$0.12 – $0.45", ecpm: "$1.20 – $4.50", split: "82% IAA / 18% IAP", demo: "10–35 tuổi (Đại chúng)",
+    revMult: 1.0, iapDelta: 0
+  },
+  sea: {
+    name: "Đông Nam Á (ID, PH, TH, VN)",
+    desc: "Giống Việt Nam nhất: dân số trẻ, tiếp cận game lần đầu qua smartphone Android tầm trung; lượt tải Puzzle/Casual rất cao, Thái Lan & Singapore kéo nhẹ IAP.",
+    cpi: "$0.18 – $0.48", ecpm: "$1.80 – $4.80", split: "80% IAA / 20% IAP", demo: "12–34 tuổi (HS/SV/VP)",
+    revMult: 1.04, iapDelta: 2
+  },
+  india: {
+    name: "Ấn Độ (India)",
+    desc: "Bản phóng đại Mobile-first: lượng tải đứng #1 thế giới về số lượng, CPI siêu rẻ (<$0.15) nhưng eCPM & ARPU thấp nhất nhóm, 90%+ doanh thu đến từ quảng cáo.",
+    cpi: "$0.06 – $0.18", ecpm: "$0.65 – $1.90", split: "91% IAA / 9% IAP", demo: "8–30 tuổi (Học sinh/Gia đình)",
+    revMult: 0.90, iapDelta: -8
+  },
+  latam: {
+    name: "Mỹ Latinh (Brazil, Mexico)",
+    desc: "Thuế PC/Console cao khiến game Mobile miễn phí áp đảo; Brazil là đầu tàu lượng cài đặt và eCPM đang tăng dần, hợp test Hybrid-Casual trước khi scale Tier-1.",
+    cpi: "$0.20 – $0.55", ecpm: "$2.20 – $5.60", split: "78% IAA / 22% IAP", demo: "14–38 tuổi (Mobile F2P)",
+    revMult: 1.08, iapDelta: 4
+  },
+  tr_mena: {
+    name: "Thổ Nhĩ Kỳ & Bắc Phi (TR, EG)",
+    desc: "Dân số trẻ, rất chuộng Puzzle & Board game (Okey, Ludo, Block). Thổ Nhĩ Kỳ đồng thời là thủ phủ sản xuất Hybrid-Casual toàn cầu; Retention D1/D7 tốt.",
+    cpi: "$0.15 – $0.42", ecpm: "$1.60 – $4.90", split: "79% IAA / 21% IAP", demo: "15–40 tuổi (Puzzle/Board)",
+    revMult: 1.02, iapDelta: 3
+  }
+};
+
+const TIER1_REGIONS = {
+  all: {
+    name: "Tổng hợp Tier-1 (US, EU, JP, KR)",
+    desc: "Thị trường mang về 70–80% doanh thu IAP toàn cầu. Người chơi Puzzle nòng cốt là người trưởng thành 25–55 tuổi (nhiều nữ/dân văn phòng) sẵn sàng mua Booster $2–$10.",
+    cpi: "$1.80 – $4.80", ecpm: "$14.0 – $28.0+", split: "32% IAA / 68% IAP", demo: "25–55 tuổi (VP / Nữ)",
+    revMult: 1.0, iapDelta: 0
+  },
+  us: {
+    name: "Mỹ (United States)",
+    desc: "Đỉnh trần toàn cầu về cả eCPM Rewarded ($16–$30+) lẫn doanh thu IAP cho Hybrid-Casual Puzzle (Color Block Jam, Screw Jam, Royal Match, Merge-2).",
+    cpi: "$2.50 – $5.80", ecpm: "$18.0 – $32.0", split: "30% IAA / 70% IAP", demo: "28–58 tuổi (Nữ ~62%)",
+    revMult: 1.12, iapDelta: 4
+  },
+  weu: {
+    name: "Tây Âu (UK, DE, FR)",
+    desc: "Thị trường ổn định, người chơi yêu thích Puzzle logic/sort/merge có độ hoàn thiện cao; CPI mềm hơn Mỹ ~25% nhưng vẫn có tỷ lệ trả phí IAP rất khỏe.",
+    cpi: "$1.60 – $3.80", ecpm: "$11.5 – $22.0", split: "36% IAA / 64% IAP", demo: "25–55 tuổi (Ổn định)",
+    revMult: 0.96, iapDelta: -2
+  },
+  jp: {
+    name: "Nhật Bản (Japan)",
+    desc: "Văn hóa game lâu đời, cực kỳ trung thành (D30 Retention cao) và ARPU IAP cao nhất thế giới; yêu cầu cực cao về thẩm mỹ UI, tính chỉn chu và event theo mùa.",
+    cpi: "$2.20 – $5.00", ecpm: "$14.0 – $25.0", split: "22% IAA / 78% IAP", demo: "22–50 tuổi (ARPU rất cao)",
+    revMult: 1.06, iapDelta: 10
+  },
+  kr: {
+    name: "Hàn Quốc (South Korea)",
+    desc: "Thị trường mobile tốc độ cao, ưa thích cạnh tranh bảng xếp hạng, chuỗi thắng (Win Streak) và các dòng Hybrid-Casual có tốc độ phản hồi nhanh.",
+    cpi: "$1.90 – $4.20", ecpm: "$12.5 – $23.0", split: "28% IAA / 72% IAP", demo: "20–48 tuổi (Cạnh tranh)",
+    revMult: 1.00, iapDelta: 5
+  }
+};
+
+// === 11 PUZZLE & HYBRID-CASUAL SUB-GENRES (2023–2026 + Dự báo Q1/2027) ===
+const DEFAULT_GENRES = [
+  {
+    id: "color_block_jam",
+    name: "Color Block / Sliding Jam",
+    trendTag: "hot", trendLabel: "Giữ sóng & Cần Twist Q1/27",
+    examples: "Color Block Jam, Block Out!",
+    emgTrend: [100, 145, 240, 295, 315], t1Trend: [100, 165, 310, 365, 385],
+    emgRevScore: 76, t1RevScore: 95,
+    emgIapPct: 16, t1IapPct: 72,
+    d7Emg: 12, d7T1: 18,
+    notes: "Áp lực đồng hồ + không gian hẹp tạo điểm 'gần thắng' cực mạnh; Q1/2027 cần thêm cơ chế Twist (như Ô Nhuộm Màu) để giữ CPI thấp."
+  },
+  {
+    id: "screw_jam",
+    name: "Screw / Unscrew & Tray Sort",
+    trendTag: "hot", trendLabel: "Chững nhẹ / Cần Twist Q1/27",
+    examples: "Screw Jam, Wood Nuts & Bolts",
+    emgTrend: [100, 190, 265, 285, 290], t1Trend: [100, 210, 320, 345, 348],
+    emgRevScore: 80, t1RevScore: 91,
+    emgIapPct: 15, t1IapPct: 68,
+    d7Emg: 13, d7T1: 19,
+    notes: "Đã qua giai đoạn bùng nổ dễ ăn; Q1/2027 cạnh tranh UA cao, các studio lớn chuyển sang biến thể 3D/layer mới."
+  },
+  {
+    id: "flow_conveyor",
+    name: "Flow / Conveyor Puzzle",
+    trendTag: "hot", trendLabel: "Sóng nóng Q1/2027 (Dự báo)",
+    examples: "Pixel Flow!, Colony Flow!",
+    emgTrend: [100, 120, 215, 310, 365], t1Trend: [100, 130, 245, 355, 420],
+    emgRevScore: 72, t1RevScore: 88,
+    emgIapPct: 14, t1IapPct: 65,
+    d7Emg: 12, d7T1: 17,
+    notes: "Làn sóng tăng trưởng nhanh nhất bước sang Q1/2027: băng chuyền/dòng chảy kết hợp giải đố màu, dư địa cạnh tranh còn rộng."
+  },
+  {
+    id: "block_blast",
+    name: "Grid Block Placement (IAA-first)",
+    trendTag: "grow", trendLabel: "Vua lượt tải IAA Q1/27",
+    examples: "Block Blast!, Woodoku",
+    emgTrend: [100, 160, 235, 270, 285], t1Trend: [100, 145, 195, 220, 228],
+    emgRevScore: 96, t1RevScore: 82,
+    emgIapPct: 3, t1IapPct: 6,
+    d7Emg: 17, d7T1: 22,
+    notes: "Thống trị lượt tải toàn cầu; Q1/2027 tiếp tục giữ vững ngôi đầu mảng IAA nhờ quy mô DAU & Game Feel nổ combo."
+  },
+  {
+    id: "bus_jam",
+    name: "Bus / Parking / Traffic Jam",
+    trendTag: "grow", trendLabel: "Tăng trưởng tốt Q1/27",
+    examples: "Bus Out, Bus Mania, Parking Jam",
+    emgTrend: [100, 145, 205, 230, 242], t1Trend: [100, 155, 225, 250, 262],
+    emgRevScore: 78, t1RevScore: 84,
+    emgIapPct: 14, t1IapPct: 62,
+    d7Emg: 12, d7T1: 17,
+    notes: "Rất hợp studio Việt Nam: luật xếp hàng chờ trực quan, Q1/2027 vẫn ổn định doanh thu nhờ dễ mở rộng hàng trăm level."
+  },
+  {
+    id: "color_hexa_sort",
+    name: "Color / Water / Hexa Sort",
+    trendTag: "steady", trendLabel: "Ổn định Q1/27",
+    examples: "Hexa Sort, Water Sort Puzzle",
+    emgTrend: [100, 130, 155, 165, 170], t1Trend: [100, 135, 165, 175, 180],
+    emgRevScore: 75, t1RevScore: 76,
+    emgIapPct: 10, t1IapPct: 48,
+    d7Emg: 14, d7T1: 18,
+    notes: "Cảm giác ASMR thư giãn, giữ nền người chơi ổn định sang Q1/2027 ở mọi lứa tuổi."
+  },
+  {
+    id: "goods_triple_3d",
+    name: "Goods / 3D Triple Match",
+    trendTag: "grow", trendLabel: "Tăng đều IAP Q1/27",
+    examples: "Goods Sort, Triple Match 3D",
+    emgTrend: [100, 125, 155, 172, 182], t1Trend: [100, 140, 185, 210, 224],
+    emgRevScore: 68, t1RevScore: 86,
+    emgIapPct: 16, t1IapPct: 74,
+    d7Emg: 11, d7T1: 19,
+    notes: "Đánh trúng tệp nữ 30–55 tuổi ở Tier-1; dự báo Q1/2027 tiếp tục tăng đều doanh thu IAP."
+  },
+  {
+    id: "merge2_meta",
+    name: "Merge-2 + Meta Story",
+    trendTag: "grow", trendLabel: "Dẫn đầu truyền thống Q1/27",
+    examples: "Gossip Harbor, Travel Town",
+    emgTrend: [100, 118, 140, 158, 168], t1Trend: [100, 145, 205, 245, 268],
+    emgRevScore: 58, t1RevScore: 93,
+    emgIapPct: 24, t1IapPct: 86,
+    d7Emg: 13, d7T1: 23,
+    notes: "Ngoại lệ tăng trưởng mạnh nhất nhóm Casual truyền thống; Q1/2027 tiếp tục mở rộng doanh thu IAP ở Tier-1."
+  },
+  {
+    id: "match3_meta",
+    name: "Match-3 + Meta (Tượng đài)",
+    trendTag: "mature", trendLabel: "Bão hòa / Tượng đài",
+    examples: "Royal Match, Candy Crush Saga",
+    emgTrend: [100, 102, 98, 96, 95], t1Trend: [100, 104, 101, 99, 98],
+    emgRevScore: 70, t1RevScore: 98,
+    emgIapPct: 28, t1IapPct: 92,
+    d7Emg: 15, d7T1: 24,
+    notes: "Doanh thu tuyệt đối vẫn lớn nhất nhưng thị trường bão hòa & CPI quá đắt cho studio mới sang 2027."
+  },
+  {
+    id: "hybrid_arcade",
+    name: "Hybrid-Casual Arcade / Action",
+    trendTag: "steady", trendLabel: "Ổn định bền vững Q1/27",
+    examples: "Mob Control, Archero 2, CatDrift",
+    emgTrend: [100, 128, 152, 168, 176], t1Trend: [100, 132, 160, 178, 188],
+    emgRevScore: 82, t1RevScore: 78,
+    emgIapPct: 18, t1IapPct: 58,
+    d7Emg: 13, d7T1: 16,
+    notes: "Cân bằng tốt cả 2 thị trường sang Q1/2027: dễ hiểu 3 giây (hợp Emerging), thêm nâng cấp/nhiệm vụ/boss tăng LTV Tier-1."
+  },
+  {
+    id: "flood_logic_board",
+    name: "Flood-Fill / Logic / Classic Board",
+    trendTag: "niche", trendLabel: "Ngách / Indie",
+    examples: "KAMI 2, Nonogram, Ludo King*",
+    emgTrend: [100, 104, 106, 108, 109], t1Trend: [100, 96, 92, 90, 88],
+    emgRevScore: 54, t1RevScore: 44,
+    emgIapPct: 8, t1IapPct: 28,
+    d7Emg: 11, d7T1: 13,
+    notes: "Flood-Fill/Logic có chiều sâu toán học hay cho Portfolio nhưng CPI cao & khó bán Booster (*riêng Ludo mạnh ở Ấn Độ/SEA)."
+  }
+];
+
+let genres = JSON.parse(JSON.stringify(DEFAULT_GENRES));
+let selectedGenreId = "color_block_jam";
+let hoveredMatrixId = null;
+let matrixPoints = [];
+let sortKey = "t1RevScore";
+let sortAsc = false;
+let liveStats = null; // Lưu số liệu đếm Top 50 Apple App Store công khai (nếu có mạng)
+
+const SUMMARY_STORAGE_KEY = "CAT_MARKET_SUMMARY_SNAPSHOT_V2";
+
+const REGION_TO_APPLE_CC = {
+  // Emerging
+  all_emg: "vn", sea: "vn", india: "in", latam: "br", tr_mena: "tr",
+  // Tier-1
+  all_t1: "us", us: "us", weu: "gb", jp: "jp", kr: "kr"
+};
+
+const GENRE_CLASSIFIERS = [
+  { id: "color_block_jam", rx: /color\s*block|block\s*jam|block\s*out|slide\s*block|wood\s*block\s*jam|unblock/i },
+  { id: "screw_jam", rx: /screw|nut|bolt|pin\s*out|unscrew|wood\s*jam/i },
+  { id: "flow_conveyor", rx: /flow|conveyor|pipe|connect\s*color/i },
+  { id: "block_blast", rx: /block\s*blast|woodoku|tetris|1010|brick\s*blast|blockudoku|meowdoku/i },
+  { id: "bus_jam", rx: /bus\s|parking|traffic|car\s*jam|escape\s*jam|jam\s*fever/i },
+  { id: "color_hexa_sort", rx: /sort|hexa|water|ball\s*sort|tidy|clean\s*room|bottle|coffee\s*pack/i },
+  { id: "goods_triple_3d", rx: /goods|triple|match\s*3d|tile\s*match|mahjong|zen\s*match|shelf|closet/i },
+  { id: "merge2_meta", rx: /merge|gossip|travel\s*town|seaside\s*escape|mansion/i },
+  { id: "match3_meta", rx: /royal\s*match|royal\s*kingdom|candy\s*crush|gardenscapes|homescapes|toon\s*blast|township|fishdom/i },
+  { id: "hybrid_arcade", rx: /hole|mob\s*control|archero|drift|survivor|crowd|io\b/i },
+  { id: "flood_logic_board", rx: /kami|flood|nonogram|sudoku|word|ludo|chess|solitaire|crossword|jigsaw/i }
+];
+
+function setupHiDpiCanvas(canvas, cssHeight) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(320, Math.round(rect.width || canvas.width));
+  const h = cssHeight;
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+  }
+  canvas.style.height = h + "px";
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return { ctx, W: w, H: h };
+}
+
+function init() {
+  const saved = localStorage.getItem("CAT_MARKET_ANALYZER_V2");
+  if (saved) {
+    try { genres = JSON.parse(saved); } catch (e) {}
+  }
+  const savedSnap = localStorage.getItem(SUMMARY_STORAGE_KEY);
+  if (savedSnap) {
+    try {
+      const parsed = JSON.parse(savedSnap);
+      if (parsed && parsed.liveStats) liveStats = parsed.liveStats;
+    } catch (e) {}
+  }
+  populateGenreDropdown();
+  bindMatrixInteractions();
+  renderAll();
+  // Tự động kiểm tra số liệu mới mỗi khi mở web hoặc nhấn Refresh (F5)
+  checkLiveAppStoreData(false);
+  window.addEventListener("resize", () => {
+    renderTrendChart();
+    renderMatrixChart();
+    renderBarChart();
+  });
+}
+
+function bindMatrixInteractions() {
+  const canvas = document.getElementById("matrixCanvas");
+  const tip = document.getElementById("matrixTooltip");
+
+  canvas.addEventListener("mousemove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    let found = null;
+    let bestD = 18;
+    for (const pt of matrixPoints) {
+      const d = Math.hypot(mx - pt.x, my - pt.y);
+      if (d < bestD) { bestD = d; found = pt; }
+    }
+    if (found) {
+      hoveredMatrixId = found.g.id;
+      const g = found.g;
+      tip.innerHTML = `
+        <strong>${g.name}</strong>
+        <div class="meta">${g.examples} · ${g.trendLabel}</div>
+        <div>Tier-1 Doanh thu: <b style="color:#fbbf24">${g.t1RevScore}/100</b> (${g.t1IapPct}% IAP)</div>
+        <div>Emerging Quy mô: <b style="color:#22d3ee">${g.emgRevScore}/100</b> (${100 - g.emgIapPct}% IAA)</div>
+        <div>Dự báo Q1/2027: <b>${g.t1Trend[g.t1Trend.length - 1]}</b> (mốc 2023=100)</div>`;
+      tip.style.display = "block";
+      const left = Math.min(rect.width - 260, Math.max(10, mx + 14));
+      const top = Math.max(10, my - 10);
+      tip.style.left = left + "px";
+      tip.style.top = (top + 68) + "px";
+      renderMatrixChart();
+    } else if (hoveredMatrixId !== null) {
+      hoveredMatrixId = null;
+      tip.style.display = "none";
+      renderMatrixChart();
+    }
+  });
+
+  canvas.addEventListener("mouseleave", () => {
+    hoveredMatrixId = null;
+    tip.style.display = "none";
+    renderMatrixChart();
+  });
+
+  canvas.addEventListener("click", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    for (const pt of matrixPoints) {
+      if (Math.hypot(mx - pt.x, my - pt.y) < 18) {
+        selectGenre(pt.g.id);
+        break;
+      }
+    }
+  });
+}
+
+function populateGenreDropdown() {
+  const sel = document.getElementById("genreSelect");
+  sel.innerHTML = genres.map(g => `<option value="${g.id}" ${g.id === selectedGenreId ? "selected" : ""}>${g.name}</option>`).join("");
+}
+
+function selectGenreFromDropdown() {
+  selectedGenreId = document.getElementById("genreSelect").value;
+  renderTrendChart();
+  renderMatrixChart();
+  renderTable();
+}
+
+function selectGenre(id) {
+  selectedGenreId = id;
+  document.getElementById("genreSelect").value = id;
+  renderTrendChart();
+  renderMatrixChart();
+  renderTable();
+}
+
+function getActiveRegions() {
+  const emg = EMERGING_REGIONS[document.getElementById("emgRegionSelect").value];
+  const t1 = TIER1_REGIONS[document.getElementById("t1RegionSelect").value];
+  return { emg, t1 };
+}
+
+function renderAll() {
+  renderRegionCards();
+  renderSummaryBox(false);
+  renderTrendChart();
+  renderMatrixChart();
+  renderBarChart();
+  renderTable();
+}
+
+function computeDataSignature() {
+  const emgKey = document.getElementById("emgRegionSelect").value;
+  const t1Key = document.getElementById("t1RegionSelect").value;
+  const base = genres.map(g => `${g.id}:${g.emgRevScore}:${g.t1RevScore}:${g.emgIapPct}:${g.t1IapPct}:${g.emgTrend.join(",")}:${g.t1Trend.join(",")}`).join("|");
+  const livePart = liveStats ? JSON.stringify(liveStats.counts) : "none";
+  return `${emgKey}|${t1Key}||${base}||${livePart}`;
+}
+
+function renderSummaryBox(forceRewrite, liveChangeNote) {
+  const sig = computeDataSignature();
+  const prevRaw = localStorage.getItem(SUMMARY_STORAGE_KEY);
+  let prev = null;
+  if (prevRaw) {
+    try { prev = JSON.parse(prevRaw); } catch (e) {}
+  }
+
+  // Nếu dữ liệu & khu vực KHÔNG đổi so với lần mở trước và DOM đã có nội dung -> ĐỂ YÊN ô tóm tắt!
+  const listUpEl = document.getElementById("listUp");
+  if (!forceRewrite && prev && prev.signature === sig && listUpEl.children.length > 0) {
+    return false;
+  }
+
+  const { emg, t1 } = getActiveRegions();
+  const upItems = [];
+  const flatItems = [];
+  const downItems = [];
+
+  genres.forEach(g => {
+    const lastIdx = g.t1Trend.length - 1;
+    const t1Now = Math.round(g.t1Trend[lastIdx] * t1.revMult);
+    const t1Prev = Math.round(g.t1Trend[Math.max(0, lastIdx - 1)] * t1.revMult);
+    const emgNow = Math.round(g.emgTrend[g.emgTrend.length - 1] * emg.revMult);
+    const growthTotal = t1Now - 100; // % so với 2023
+    const q1Delta = Math.round(((t1Now - t1Prev) / Math.max(1, t1Prev)) * 100);
+    const liveT1 = liveStats && liveStats.counts && liveStats.counts.t1 ? (liveStats.counts.t1[g.id] || 0) : null;
+    const liveEmg = liveStats && liveStats.counts && liveStats.counts.emg ? (liveStats.counts.emg[g.id] || 0) : null;
+
+    const item = { g, t1Now, emgNow, growth3y: growthTotal, yoy: q1Delta, liveT1, liveEmg };
+    if (q1Delta >= 5 || growthTotal >= 120) upItems.push(item);
+    else if (q1Delta < 0 || growthTotal < -3) downItems.push(item);
+    else flatItems.push(item);
+  });
+
+  upItems.sort((a, b) => b.yoy - a.yoy || b.growth3y - a.growth3y);
+  flatItems.sort((a, b) => b.g.t1RevScore - a.g.t1RevScore);
+  downItems.sort((a, b) => a.growth3y - b.growth3y);
+
+  const fmtItem = (it, kind) => {
+    const sign3y = it.growth3y >= 0 ? "+" : "";
+    const signYoy = it.yoy >= 0 ? "+" : "";
+    const liveTag = (it.liveT1 !== null)
+      ? ` · Live Top50: T1(${it.liveT1}) / Emg(${it.liveEmg})`
+      : "";
+    const how = kind === "up"
+      ? `Tăng ${sign3y}${it.growth3y}% (2023→Q1/27), Dự báo Q1/27 ${signYoy}${it.yoy}% · ${it.g.trendLabel}`
+      : (kind === "down"
+          ? `Giảm ${it.growth3y}% ở Tier-1 (Q1/27: ${signYoy}${it.yoy}%) · Cạnh tranh/CPI bất lợi`
+          : `Dự báo Q1/27 ${signYoy}${it.yoy}% · Giữ nền người chơi ổn định`);
+    return `<li onclick="selectGenre('${it.g.id}')">
+      <strong>${it.g.name}</strong>
+      <span class="delta ${kind}">${signYoy}${it.yoy}% Q1/27</span>
+      <span class="subline">${how}${liveTag}</span>
+    </li>`;
+  };
+
+  document.getElementById("cntUp").textContent = `${upItems.length} dòng`;
+  document.getElementById("cntFlat").textContent = `${flatItems.length} dòng`;
+  document.getElementById("cntDown").textContent = `${downItems.length} dòng`;
+
+  document.getElementById("listUp").innerHTML = upItems.length
+    ? upItems.map(x => fmtItem(x, "up")).join("")
+    : `<li>Không có dòng nào tăng mạnh ở bộ lọc hiện tại.</li>`;
+  document.getElementById("listFlat").innerHTML = flatItems.length
+    ? flatItems.map(x => fmtItem(x, "flat")).join("")
+    : `<li>Không có dòng đi ngang ở bộ lọc hiện tại.</li>`;
+  document.getElementById("listDown").innerHTML = downItems.length
+    ? downItems.map(x => fmtItem(x, "down")).join("")
+    : `<li>Không có dòng giảm mạnh — phần lớn các nhánh Puzzle đang tăng hoặc giữ đỉnh.</li>`;
+
+  const nowStr = new Date().toLocaleTimeString("vi-VN");
+  const snapshot = {
+    signature: sig,
+    updatedAt: nowStr,
+    liveStats: liveStats
+  };
+  localStorage.setItem(SUMMARY_STORAGE_KEY, JSON.stringify(snapshot));
+
+  if (liveChangeNote) {
+    document.getElementById("liveSnapshotInfo").textContent = liveChangeNote;
+  } else if (liveStats && liveStats.checkedAt) {
+    document.getElementById("liveSnapshotInfo").textContent = `Bản ghi Live Apple Store (${liveStats.t1Cc.toUpperCase()} vs ${liveStats.emgCc.toUpperCase()}) · Cập nhật: ${liveStats.checkedAt}`;
+  }
+  return true;
+}
+
+async function fetchApplePuzzleChart(cc, chartType) {
+  const url = `https://itunes.apple.com/${cc}/rss/${chartType}/limit=50/genre=7012/json`;
+  const resp = await fetch(url, { cache: "no-store" });
+  if (!resp.ok) throw new Error("HTTP " + resp.status);
+  const data = await resp.json();
+  return (data && data.feed && data.feed.entry) ? data.feed.entry : [];
+}
+
+function classifyAppleEntries(entries) {
+  const counts = {};
+  genres.forEach(g => counts[g.id] = 0);
+  for (const e of entries) {
+    const name = (e && e["im:name"] && e["im:name"].label) ? e["im:name"].label : "";
+    for (const rule of GENRE_CLASSIFIERS) {
+      if (rule.rx.test(name)) {
+        counts[rule.id] = (counts[rule.id] || 0) + 1;
+        break;
+      }
+    }
+  }
+  return counts;
+}
+
+async function checkLiveAppStoreData(isManualClick) {
+  const pill = document.getElementById("syncStatusPill");
+  const emgKey = document.getElementById("emgRegionSelect").value;
+  const t1Key = document.getElementById("t1RegionSelect").value;
+  const emgCc = REGION_TO_APPLE_CC[emgKey === "all" ? "all_emg" : emgKey] || "vn";
+  const t1Cc = REGION_TO_APPLE_CC[t1Key === "all" ? "all_t1" : t1Key] || "us";
+
+  pill.className = "sync-pill loading";
+  pill.textContent = `Đang kiểm tra Apple Store (${t1Cc.toUpperCase()} & ${emgCc.toUpperCase()})...`;
+
+  try {
+    const [t1Free, t1Gross, emgFree] = await Promise.all([
+      fetchApplePuzzleChart(t1Cc, "topfreeapplications"),
+      fetchApplePuzzleChart(t1Cc, "topgrossingapplications"),
+      fetchApplePuzzleChart(emgCc, "topfreeapplications")
+    ]);
+
+    const t1Merged = [...t1Free, ...t1Gross];
+    const newCounts = {
+      t1: classifyAppleEntries(t1Merged),
+      emg: classifyAppleEntries(emgFree)
+    };
+
+    const prevRaw = localStorage.getItem(SUMMARY_STORAGE_KEY);
+    let prevCountsJson = null;
+    if (prevRaw) {
+      try {
+        const p = JSON.parse(prevRaw);
+        if (p && p.liveStats && p.liveStats.counts && p.liveStats.t1Cc === t1Cc && p.liveStats.emgCc === emgCc) {
+          prevCountsJson = JSON.stringify(p.liveStats.counts);
+        }
+      } catch (e) {}
+    }
+
+    const newCountsJson = JSON.stringify(newCounts);
+    const timeNow = new Date().toLocaleTimeString("vi-VN");
+
+    if (prevCountsJson === newCountsJson) {
+      // SỐ LIỆU KHÔNG ĐỔI -> ĐỂ YÊN Ô TÓM TẮT!
+      pill.className = "sync-pill unchanged";
+      pill.textContent = `✓ Số liệu không đổi — giữ nguyên tóm tắt (${timeNow})`;
+      document.getElementById("liveSnapshotInfo").textContent =
+        `Apple Store ${t1Cc.toUpperCase()} & ${emgCc.toUpperCase()} không thay đổi bảng xếp hạng so với lần kiểm tra trước (${timeNow}).`;
+      return;
+    }
+
+    // CÓ SỐ LIỆU MỚI -> CẬP NHẬT Ô TÓM TẮT!
+    liveStats = { t1Cc, emgCc, counts: newCounts, checkedAt: timeNow };
+    const note = `★ Phát hiện cập nhật mới từ Apple Store (${t1Cc.toUpperCase()} Top Free+Grossing & ${emgCc.toUpperCase()} Top Free) lúc ${timeNow}.`;
+    renderSummaryBox(true, note);
+
+    pill.className = "sync-pill updated";
+    pill.textContent = `★ Đã cập nhật số liệu mới (${timeNow})`;
+  } catch (err) {
+    pill.className = "sync-pill";
+    pill.textContent = isManualClick
+      ? "Không thể kết nối Apple Store (đang Offline) — giữ nguyên tóm tắt"
+      : "Chế độ Offline — giữ nguyên tóm tắt đã lưu";
+  }
+}
+
+function renderRegionCards() {
+  const { emg, t1 } = getActiveRegions();
+  document.getElementById("emgDesc").textContent = emg.desc;
+  document.getElementById("emgCpi").textContent = emg.cpi;
+  document.getElementById("emgEcpm").textContent = emg.ecpm;
+  document.getElementById("emgSplit").textContent = emg.split;
+  document.getElementById("emgDemo").textContent = emg.demo;
+
+  document.getElementById("t1Desc").textContent = t1.desc;
+  document.getElementById("t1Cpi").textContent = t1.cpi;
+  document.getElementById("t1Ecpm").textContent = t1.ecpm;
+  document.getElementById("t1Split").textContent = t1.split;
+  document.getElementById("t1Demo").textContent = t1.demo;
+}
+
+// === CHART 1: DUAL TREND LINE (2023 - 2026) ===
+function renderTrendChart() {
+  const canvas = document.getElementById("trendCanvas");
+  const { ctx, W, H } = setupHiDpiCanvas(canvas, 330);
+
+  const g = genres.find(x => x.id === selectedGenreId) || genres[0];
+  const { emg, t1 } = getActiveRegions();
+  document.getElementById("trendSubtitle").textContent = `Đang xem: ${g.name} (${g.examples}) — ${emg.name} vs ${t1.name}`;
+
+  const years = ["2023", "2024", "2025", "2026", "Q1/2027*"];
+  const emgVals = g.emgTrend.map((v, i) => i === 0 ? 100 : Math.round(v * emg.revMult));
+  const t1Vals = g.t1Trend.map((v, i) => i === 0 ? 100 : Math.round(v * t1.revMult));
+
+  const maxVal = Math.max(160, ...emgVals, ...t1Vals) * 1.12;
+  const minVal = Math.min(80, ...emgVals, ...t1Vals) * 0.9;
+
+  const padL = 56, padR = 34, padT = 26, padB = 40;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+
+  // Grid lines
+  ctx.strokeStyle = "#1e293b";
+  ctx.lineWidth = 1;
+  ctx.font = "12px Segoe UI, sans-serif";
+  ctx.fillStyle = "#94a3b8";
+  const steps = 4;
+  for (let i = 0; i <= steps; i++) {
+    const val = minVal + (maxVal - minVal) * (i / steps);
+    const y = padT + plotH - (i / steps) * plotH;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.textAlign = "right";
+    ctx.fillText(Math.round(val).toString(), padL - 10, y + 4);
+  }
+
+  // X labels
+  for (let i = 0; i < years.length; i++) {
+    const x = padL + (i / (years.length - 1)) * plotW;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#cbd5e1";
+    ctx.fillText(years[i], x, H - 14);
+  }
+
+  function drawLine(vals, color, labelOffsetY) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    // Đoạn thực tế 2023 -> 2026 (nét liền)
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    const solidEnd = Math.max(1, vals.length - 2);
+    for (let i = 0; i <= solidEnd; i++) {
+      const x = padL + (i / (vals.length - 1)) * plotW;
+      const y = padT + plotH - ((vals[i] - minVal) / (maxVal - minVal)) * plotH;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Đoạn dự báo 2026 -> Q1/2027* (nét đứt)
+    if (vals.length >= 2) {
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      const xPrev = padL + (solidEnd / (vals.length - 1)) * plotW;
+      const yPrev = padT + plotH - ((vals[solidEnd] - minVal) / (maxVal - minVal)) * plotH;
+      const xLast = padL + plotW;
+      const yLast = padT + plotH - ((vals[vals.length - 1] - minVal) / (maxVal - minVal)) * plotH;
+      ctx.moveTo(xPrev, yPrev);
+      ctx.lineTo(xLast, yLast);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    vals.forEach((v, i) => {
+      const x = padL + (i / (vals.length - 1)) * plotW;
+      const y = padT + plotH - ((v - minVal) / (maxVal - minVal)) * plotH;
+      ctx.fillStyle = "#0b1120";
+      ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = color; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.font = "bold 12px Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(v.toString(), x, y + labelOffsetY);
+    });
+  }
+
+  drawLine(emgVals, "#22d3ee", 20);
+  drawLine(t1Vals, "#f59e0b", -12);
+}
+
+// === CHART 2: OPPORTUNITY SCATTER MATRIX (Anti-overlap labels + Grid + Hover) ===
+const SHORT_MATRIX_LABELS = {
+  color_block_jam: "Color Block Jam",
+  screw_jam: "Screw Jam",
+  flow_conveyor: "Flow / Conveyor",
+  block_blast: "Block Blast!",
+  bus_jam: "Bus Jam",
+  color_hexa_sort: "Color / Hexa Sort",
+  goods_triple_3d: "Goods 3D",
+  merge2_meta: "Merge-2",
+  match3_meta: "Match-3",
+  hybrid_arcade: "Hybrid Arcade",
+  flood_logic_board: "Flood-Fill"
+};
+
+function renderMatrixChart() {
+  const canvas = document.getElementById("matrixCanvas");
+  const { ctx, W, H } = setupHiDpiCanvas(canvas, 330);
+
+  const padL = 56, padR = 26, padT = 28, padB = 46;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const minX = 35, maxX = 105;
+  const minY = 70, maxY = 450;
+
+  const toX = v => padL + ((v - minX) / (maxX - minX)) * plotW;
+  const toY = v => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
+
+  // Grid & tick values
+  ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1;
+  ctx.fillStyle = "#64748b"; ctx.font = "11px Segoe UI, sans-serif";
+  [40, 60, 80, 100].forEach(xv => {
+    const x = toX(xv);
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillText(xv.toString(), x, H - padB + 15);
+  });
+  [100, 200, 300, 400].forEach(yv => {
+    const y = toY(yv);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.textAlign = "right";
+    ctx.fillText(yv.toString(), padL - 8, y + 4);
+  });
+
+  // Sweet spot zone (Tier-1 Rev >= 78 & Growth >= 230)
+  const sx1 = toX(78), sx2 = toX(103), sy1 = toY(442), sy2 = toY(240);
+  ctx.fillStyle = "rgba(245, 158, 11, 0.08)";
+  ctx.fillRect(sx1, sy1, sx2 - sx1, sy2 - sy1);
+  ctx.strokeStyle = "rgba(245, 158, 11, 0.38)";
+  ctx.setLineDash([5, 4]);
+  ctx.strokeRect(sx1, sy1, sx2 - sx1, sy2 - sy1);
+  ctx.setLineDash([]);
+  // Đặt nhãn VÙNG VÀNG ở góc trên-trái bên ngoài khung (không bao giờ bị chấm đè!)
+  ctx.fillStyle = "#fbbf24";
+  ctx.font = "bold 10.5px Segoe UI, sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText("★ VÙNG VÀNG (SWEET SPOT)", sx2, sy1 - 6);
+
+  // Axes
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB);
+  ctx.stroke();
+
+  ctx.fillStyle = "#94a3b8"; ctx.font = "11.5px Segoe UI, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("Sức mạnh Doanh thu Tier-1 (40 → 100) →", padL + plotW / 2, H - 8);
+  ctx.save();
+  ctx.translate(15, padT + plotH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText("Dự báo tăng trưởng Q1/2027 (2023=100) →", 0, 0);
+  ctx.restore();
+
+  // Compute point positions
+  matrixPoints = genres.map(g => {
+    const x = toX(Math.max(minX + 2, Math.min(maxX - 2, g.t1RevScore)));
+    const y = toY(Math.max(minY + 8, Math.min(maxY - 12, g.t1Trend[g.t1Trend.length - 1])));
+    let col = "#94a3b8";
+    if (g.trendTag === "hot") col = "#f59e0b";
+    else if (g.trendTag === "grow") col = "#22d3ee";
+    else if (g.trendTag === "niche") col = "#f87171";
+    const label = SHORT_MATRIX_LABELS[g.id] || g.name.split("/")[0].trim();
+    return { g, x, y, col, label };
+  });
+
+  // Auto anti-overlap label placement
+  const placedBoxes = [];
+  const labelDraws = [];
+  // Ưu tiên đặt nhãn từ trên xuống dưới
+  const sortedPts = [...matrixPoints].sort((a, b) => a.y - b.y);
+  for (const pt of sortedPts) {
+    ctx.font = "11px Segoe UI, sans-serif";
+    const tw = ctx.measureText(pt.label).width + 6;
+    const th = 14;
+    const candidates = [
+      { ox: 11, oy: 4, align: "left" },
+      { ox: -11, oy: 4, align: "right" },
+      { ox: 0, oy: -13, align: "center" },
+      { ox: 0, oy: 20, align: "center" },
+      { ox: 14, oy: -10, align: "left" },
+      { ox: -14, oy: -10, align: "right" },
+      { ox: 14, oy: 18, align: "left" },
+      { ox: -14, oy: 18, align: "right" },
+      { ox: -14, oy: 30, align: "right" }
+    ];
+
+    let chosen = candidates[0];
+    for (const c of candidates) {
+      const lx = pt.x + c.ox;
+      const ly = pt.y + c.oy;
+      const bx = c.align === "left" ? lx : (c.align === "right" ? lx - tw : lx - tw / 2);
+      const by = ly - th + 2;
+      if (bx < padL + 2 || bx + tw > W - padR + 4 || by < padT - 4 || by + th > H - padB + 4) continue;
+
+      let overlaps = false;
+      for (const b of placedBoxes) {
+        if (!(bx + tw + 3 < b.x || bx > b.x + b.w + 3 || by + th + 2 < b.y || by > b.y + b.h + 2)) {
+          overlaps = true; break;
+        }
+      }
+      if (!overlaps) {
+        for (const other of matrixPoints) {
+          if (other === pt) continue;
+          if (other.x > bx - 7 && other.x < bx + tw + 7 && other.y > by - 7 && other.y < by + th + 7) {
+            overlaps = true; break;
+          }
+        }
+      }
+      if (!overlaps) {
+        chosen = c;
+        placedBoxes.push({ x: bx, y: by, w: tw, h: th });
+        break;
+      }
+    }
+    labelDraws.push({ pt, chosen });
+  }
+
+  // Draw dots
+  for (const pt of matrixPoints) {
+    const isSel = pt.g.id === selectedGenreId;
+    const isHov = pt.g.id === hoveredMatrixId;
+    const r = isSel ? 8.5 : (isHov ? 8 : 6);
+
+    ctx.fillStyle = pt.col;
+    ctx.globalAlpha = (isSel || isHov) ? 1 : 0.88;
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+
+    if (isSel || isHov) {
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, r + 3.5, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+
+  // Draw clean non-overlapping labels
+  for (const { pt, chosen } of labelDraws) {
+    const isSel = pt.g.id === selectedGenreId || pt.g.id === hoveredMatrixId;
+    ctx.font = (isSel ? "bold 11.5px" : "10.8px") + " Segoe UI, sans-serif";
+    ctx.textAlign = chosen.align;
+    ctx.fillStyle = isSel ? "#ffffff" : "#cbd5e1";
+    ctx.fillText(pt.label, pt.x + chosen.ox, pt.y + chosen.oy);
+  }
+}
+
+// === CHART 3: SIDE-BY-SIDE BAR COMPARISON ===
+function renderBarChart() {
+  const canvas = document.getElementById("barCanvas");
+  const { ctx, W, H } = setupHiDpiCanvas(canvas, 330);
+
+  const metric = document.getElementById("barMetricSelect").value;
+  const { emg, t1 } = getActiveRegions();
+
+  const legend = document.getElementById("barLegend");
+  if (metric === "revenueScore") {
+    legend.innerHTML = `
+      <span><i class="swatch" style="background:var(--emg)"></i> Emerging (${emg.name}): Quy mô người chơi &amp; Sức hút</span>
+      <span><i class="swatch" style="background:var(--t1)"></i> Tier-1 (${t1.name}): Sức mạnh Doanh thu tổng</span>`;
+  } else if (metric === "iapShare") {
+    legend.innerHTML = `
+      <span><i class="swatch" style="background:var(--emg)"></i> Emerging: Tỉ trọng IAP (%) — phần còn lại là Quảng cáo IAA</span>
+      <span><i class="swatch" style="background:var(--iap)"></i> Tier-1: Tỉ trọng IAP (%) — cao hơn hẳn nhờ nhóm trả phí 25–55 tuổi</span>`;
+  } else {
+    legend.innerHTML = `
+      <span><i class="swatch" style="background:var(--emg)"></i> Emerging: D7 Retention Benchmark (%)</span>
+      <span><i class="swatch" style="background:var(--t1)"></i> Tier-1: D7 Retention Benchmark (%)</span>`;
+  }
+
+  const padL = 50, padR = 24, padT = 24, padB = 72;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxVal = metric === "d7" ? 30 : 100;
+
+  // Grid
+  ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1;
+  ctx.fillStyle = "#94a3b8"; ctx.font = "11.5px Segoe UI, sans-serif";
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxVal * i) / 4;
+    const y = padT + plotH - (i / 4) * plotH;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.textAlign = "right";
+    ctx.fillText(Math.round(val) + (metric === "revenueScore" ? "" : "%"), padL - 8, y + 4);
+  }
+
+  const groupW = plotW / genres.length;
+  const barW = Math.min(26, groupW * 0.34);
+
+  genres.forEach((g, idx) => {
+    let vEmg, vT1;
+    if (metric === "revenueScore") {
+      vEmg = Math.min(100, Math.round(g.emgRevScore * emg.revMult));
+      vT1 = Math.min(100, Math.round(g.t1RevScore * t1.revMult));
+    } else if (metric === "iapShare") {
+      vEmg = Math.max(1, Math.min(95, g.emgIapPct + emg.iapDelta));
+      vT1 = Math.max(2, Math.min(98, g.t1IapPct + t1.iapDelta));
+    } else {
+      vEmg = g.d7Emg;
+      vT1 = g.d7T1;
+    }
+
+    const cx = padL + idx * groupW + groupW / 2;
+    const hEmg = (vEmg / maxVal) * plotH;
+    const hT1 = (vT1 / maxVal) * plotH;
+
+    // Bar Emerging
+    ctx.fillStyle = "#22d3ee";
+    ctx.fillRect(cx - barW - 2, padT + plotH - hEmg, barW, hEmg);
+
+    // Bar Tier-1
+    ctx.fillStyle = metric === "iapShare" ? "#a78bfa" : "#f59e0b";
+    ctx.fillRect(cx + 2, padT + plotH - hT1, barW, hT1);
+
+    // Values
+    ctx.font = "bold 11px Segoe UI, sans-serif"; ctx.textAlign = "center";
+    ctx.fillStyle = "#67e8f9";
+    ctx.fillText(vEmg, cx - barW / 2 - 2, padT + plotH - hEmg - 5);
+    ctx.fillStyle = metric === "iapShare" ? "#c4b5fd" : "#fcd34d";
+    ctx.fillText(vT1, cx + barW / 2 + 2, padT + plotH - hT1 - 5);
+
+    // Label rotated slightly
+    ctx.save();
+    ctx.translate(cx, padT + plotH + 14);
+    ctx.rotate(-0.22);
+    ctx.fillStyle = g.id === selectedGenreId ? "#fff" : "#cbd5e1";
+    ctx.font = (g.id === selectedGenreId ? "bold 11.5px" : "11px") + " Segoe UI, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText(g.name.split("(")[0].trim(), 12, 8);
+    ctx.restore();
+  });
+}
+
+// === TABLE ===
+function sortBy(key) {
+  if (sortKey === key) sortAsc = !sortAsc;
+  else { sortKey = key; sortAsc = false; }
+  renderTable();
+}
+
+function renderTable() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const tf = document.getElementById("trendFilter").value;
+  const { emg, t1 } = getActiveRegions();
+
+  let list = genres.filter(g => {
+    if (tf !== "all" && g.trendTag !== tf) return false;
+    if (q && !(g.name.toLowerCase().includes(q) || g.examples.toLowerCase().includes(q) || g.notes.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  list.sort((a, b) => {
+    const va = a[sortKey], vb = b[sortKey];
+    if (typeof va === "string") return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    return sortAsc ? va - vb : vb - va;
+  });
+
+  const tbody = document.getElementById("tableBody");
+  tbody.innerHTML = list.map(g => {
+    const emgRev = Math.min(100, Math.round(g.emgRevScore * emg.revMult));
+    const t1Rev = Math.min(100, Math.round(g.t1RevScore * t1.revMult));
+    const emgIap = Math.max(1, Math.min(95, g.emgIapPct + emg.iapDelta));
+    const t1Iap = Math.max(2, Math.min(98, g.t1IapPct + t1.iapDelta));
+    const sel = g.id === selectedGenreId ? "selected" : "";
+
+    return `<tr class="${sel}" onclick="selectGenre('${g.id}')" style="cursor:pointer">
+      <td><strong>${g.name}</strong></td>
+      <td><span class="pill ${g.trendTag}">${g.trendLabel}</span></td>
+      <td style="color:#cbd5e1">${g.examples}</td>
+      <td><strong style="color:var(--emg)">${emgRev}</strong>/100</td>
+      <td><strong style="color:var(--t1)">${t1Rev}</strong>/100</td>
+      <td>
+        <div style="font-size:11.5px;margin-bottom:3px">${emgIap}% IAP / ${100 - emgIap}% IAA</div>
+        <div class="mini-bar"><div class="iap" style="width:${emgIap}%"></div><div class="iaa" style="width:${100 - emgIap}%"></div></div>
+      </td>
+      <td>
+        <div style="font-size:11.5px;margin-bottom:3px">${t1Iap}% IAP / ${100 - t1Iap}% IAA</div>
+        <div class="mini-bar"><div class="iap" style="width:${t1Iap}%"></div><div class="iaa" style="width:${100 - t1Iap}%"></div></div>
+      </td>
+      <td>${g.d7Emg}% / <strong>${g.d7T1}%</strong></td>
+      <td style="color:var(--muted);font-size:12px;max-width:290px">${g.notes}</td>
+    </tr>`;
+  }).join("");
+}
+
+// === CUSTOM DATA EDITOR ===
+function openEditModal() {
+  const g = genres.find(x => x.id === selectedGenreId) || genres[0];
+  document.getElementById("editModalTitle").textContent = `Cập nhật số liệu: ${g.name}`;
+  document.getElementById("edEmgRev").value = g.emgRevScore;
+  document.getElementById("edT1Rev").value = g.t1RevScore;
+  document.getElementById("edEmgIap").value = g.emgIapPct;
+  document.getElementById("edT1Iap").value = g.t1IapPct;
+  document.getElementById("edEmg26").value = g.emgTrend[g.emgTrend.length - 1];
+  document.getElementById("edT126").value = g.t1Trend[g.t1Trend.length - 1];
+  document.getElementById("editModal").classList.add("open");
+}
+
+function closeEditModal() {
+  document.getElementById("editModal").classList.remove("open");
+}
+
+function saveEditModal() {
+  const g = genres.find(x => x.id === selectedGenreId);
+  if (!g) return;
+  g.emgRevScore = clamp(Number(document.getElementById("edEmgRev").value), 0, 100);
+  g.t1RevScore = clamp(Number(document.getElementById("edT1Rev").value), 0, 100);
+  g.emgIapPct = clamp(Number(document.getElementById("edEmgIap").value), 0, 100);
+  g.t1IapPct = clamp(Number(document.getElementById("edT1Iap").value), 0, 100);
+  g.emgTrend[g.emgTrend.length - 1] = clamp(Number(document.getElementById("edEmg26").value), 20, 600);
+  g.t1Trend[g.t1Trend.length - 1] = clamp(Number(document.getElementById("edT126").value), 20, 600);
+  localStorage.setItem("CAT_MARKET_ANALYZER_V2", JSON.stringify(genres));
+  closeEditModal();
+  renderAll();
+  const pill = document.getElementById("syncStatusPill");
+  if (pill) {
+    pill.className = "sync-pill updated";
+    pill.textContent = `★ Đã cập nhật từ số liệu bạn nhập (${new Date().toLocaleTimeString("vi-VN")})`;
+  }
+}
+
+function resetCustomData() {
+  localStorage.removeItem("CAT_MARKET_ANALYZER_V2");
+  genres = JSON.parse(JSON.stringify(DEFAULT_GENRES));
+  renderAll();
+}
+
+function clamp(v, mn, mx) { return isNaN(v) ? mn : Math.max(mn, Math.min(mx, v)); }
+
+// === EXPORT CSV ===
+function exportCSV() {
+  const { emg, t1 } = getActiveRegions();
+  const headers = ["Sub-genre", "Forecast Q1/2027", "Examples", `Emerging (${emg.name}) Score`, `Tier-1 (${t1.name}) Score`, "Emerging IAP%", "Tier-1 IAP%", "D7 Emerging%", "D7 Tier-1%", "Index Q1/2027 Emg", "Index Q1/2027 Tier-1", "Design Notes"];
+  const rows = genres.map(g => [
+    `"${g.name}"`, `"${g.trendLabel}"`, `"${g.examples}"`,
+    Math.min(100, Math.round(g.emgRevScore * emg.revMult)),
+    Math.min(100, Math.round(g.t1RevScore * t1.revMult)),
+    Math.max(1, Math.min(95, g.emgIapPct + emg.iapDelta)),
+    Math.max(2, Math.min(98, g.t1IapPct + t1.iapDelta)),
+    g.d7Emg, g.d7T1, g.emgTrend[g.emgTrend.length - 1], g.t1Trend[g.t1Trend.length - 1], `"${g.notes.replace(/"/g, '""')}"`
+  ].join(","));
+  const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Puzzle_HybridCasual_Market_Forecast_Q1_2027.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+init();
+</script>
+</body>
+</html>

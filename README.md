@@ -14,6 +14,7 @@
 | :--- | :--- | :--- |
 | **Game Design Document (GDD)** | Core Loop & Monetization Flowchart, phân tích Ô Sơn Cách 2 (chống exploit), chi tiết 12 Level & **Roadmap mở rộng 320+ Level** | [PaintBlockJam_GDD_And_Roadmap300.md](./PaintBlockJam_GDD_And_Roadmap300.md) |
 | **Game Balancing Workbook (Excel)** | 3 sheet công thức động + biểu đồ: *Đường cong độ khó Sawtooth (12 Lv)*, *Roadmap 320+ Level*, *Kinh tế Xu, Booster & Fail Offer* | [PaintBlockJam_Level_Balancing.xlsx](./PaintBlockJam_Level_Balancing.xlsx) |
+| **Market Analyzer Tool (HTML5)** | Công cụ đối chiếu 11 dòng Puzzle (Emerging vs Tier-1), quét Live **Apple App Store RSS (`genre=7012`)** & ngoại suy xu hướng **Q1/2027** | [Puzzle_HybridCasual_Market_Analyzer.html](./MarketResearchTool/Puzzle_HybridCasual_Market_Analyzer.html) |
 | **Unity 6 Playable Project** | Mã nguồn C# sạch (không package ngoài), 12 màn đã dựng sẵn Scene, UI `9:16` (`1080×1920`), âm thanh procedural & 1-click Scene Builder | [PaintBlockJamUnity/](./PaintBlockJamUnity/) · [Hướng dẫn mở Unity](./README_HUONG_DAN_UNITY.md) |
 
 ---
@@ -64,6 +65,8 @@ PaintBlockJam/
 ├── PaintBlockJam_GDD_And_Roadmap300.md    # GDD + Flowchart + Roadmap 320+ Level
 ├── PaintBlockJam_Level_Balancing.xlsx     # Excel Balancing (3 Sheet + Biểu đồ)
 ├── README_HUONG_DAN_UNITY.md              # Hướng dẫn mở & chơi thử
+├── MarketResearchTool/
+│   └── Puzzle_HybridCasual_Market_Analyzer.html # Công cụ phân tích & dự báo Q1/2027
 └── PaintBlockJamUnity/                    # Dự án Unity 6.3 LTS (C#)
     ├── Assets/
     │   ├── Scenes/PaintBlockMain.unity    # Scene chính playable
