@@ -251,11 +251,11 @@ namespace PaintBlockJam.Data
                     }
                 },
 
-                // LEVEL 11: Frozen Ice Blocks + Paint Tile (6x6, Optimal = 9)
+                // LEVEL 11: Frozen Ice Blocks + Paint Tile (6x6, Optimal = 10)
                 new LevelDefinition
                 {
                     id = 11, title = "Lv 11: Khối Băng & Phá Khóa (Hard)", tier = LevelTier.Hard,
-                    width = 6, height = 6, timeLimitSeconds = 80f, optimalMoves = 9,
+                    width = 6, height = 6, timeLimitSeconds = 80f, optimalMoves = 10,
                     designNote = "HARD LEVEL: Khối Đóng Băng [❄2] chỉ mở khóa sau khi bạn đưa được 2 khối khác ra cổng!",
                     gates = new[]
                     {
@@ -267,7 +267,7 @@ namespace PaintBlockJam.Data
                     paintTiles = new[]
                     {
                         Paint(2, 3, BlockColor.Blue, 2),
-                        Paint(3, 1, BlockColor.Yellow, -1),
+                        Paint(4, 2, BlockColor.Yellow, -1),
                     },
                     blocks = new[]
                     {
@@ -280,11 +280,11 @@ namespace PaintBlockJam.Data
                     }
                 },
 
-                // LEVEL 12: BOSS LEVEL — Full Synergy (6x6, Optimal = 8)
+                // LEVEL 12: BOSS LEVEL — Full Synergy (6x6, Optimal = 9)
                 new LevelDefinition
                 {
                     id = 12, title = "Lv 12: BOSS — Tổng Hợp Cơ Chế", tier = LevelTier.Boss,
-                    width = 6, height = 6, timeLimitSeconds = 85f, optimalMoves = 8,
+                    width = 6, height = 6, timeLimitSeconds = 85f, optimalMoves = 9,
                     designNote = "BOSS LEVEL: Hội tụ Khối 1 Chiều + Khối Băng + Ô Sơn Vô Hạn & Có Lượt + Cổng Hẹp 1 Ô!",
                     walls = new[] { new Vector2Int(5, 5), new Vector2Int(0, 5), new Vector2Int(5, 0) },
                     gates = new[]
@@ -296,7 +296,7 @@ namespace PaintBlockJam.Data
                     },
                     paintTiles = new[]
                     {
-                        Paint(2, 3, BlockColor.Red, 2),
+                        Paint(2, 4, BlockColor.Red, 2),
                         Paint(4, 2, BlockColor.Blue, -1),
                         Paint(1, 2, BlockColor.Yellow, 1),
                     },
